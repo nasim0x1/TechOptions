@@ -83,6 +83,32 @@ class ReleaseStagingTest(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertEqual(before, {p.name: p.read_bytes() for p in self.release.iterdir()})
 
+    def test_kids_flavored_direct_release_apk_discovery_and_staging(self):
+        sdk_dir = self.root / 'android-sdk'
+        sdk_dir.mkdir()
+        kids_root = self.root / 'angan/angan-kids-android'
+        gradlew = kids_root / 'gradlew'
+        gradlew.write_text(
+            '#!/bin/bash\n'
+            'set -eu\n'
+            'mkdir -p app/build/outputs/apk/direct/release\n'
+            'printf "1.0.98+99" > app/build/outputs/apk/direct/release/app-direct-arm64-v8a-release.apk\n'
+            'printf "1.0.98+99" > app/build/outputs/apk/direct/release/app-direct-universal-release.apk\n'
+        )
+        gradlew.chmod(0o755)
+        env = dict(self.env, ANDROID_HOME=str(sdk_dir))
+
+        result = subprocess.run(
+            ['bash', str(self.release / SCRIPT.name), 'kids', '--stage', '--no-push', '-y'],
+            env=env, capture_output=True, text=True,
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual((self.release / 'angan-kids.apk').read_text(), '1.0.98+99')
+        self.assertEqual((self.release / 'angan-kids-universal.apk').read_text(), '1.0.98+99')
+        metadata = json.loads((self.release / 'version.json').read_text())
+        self.assertEqual(metadata['kids']['versionName'], '1.0.98')
+        self.assertEqual(metadata['kids']['versionCode'], 99)
+
 
 if __name__ == '__main__':
     unittest.main()

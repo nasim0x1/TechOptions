@@ -1,16 +1,16 @@
 {
   "kids": {
-    "versionCode": 24,
-    "versionName": "1.0.23",
-    "apkUrl": "https://raw.githubusercontent.com/nasim0x1/TechOptions/refs/heads/angan/angan-kids.apk?sha256=05a337924f9c0fc48e1db5a7acb8bef83e926dfa85bc49bf4c4c11e3719f1801",
-    "sha256": "05a337924f9c0fc48e1db5a7acb8bef83e926dfa85bc49bf4c4c11e3719f1801",
-    "releaseNotes": "Release update (26 Nov 2026, 09:34 AM BST) with stability and performance improvements."
+    "versionCode": 30,
+    "versionName": "1.0.29",
+    "apkUrl": "https://raw.githubusercontent.com/nasim0x1/TechOptions/refs/heads/angan/angan-kids.apk?sha256=d46b9c7fd82a5190204af4d97c218969687f7f26be3fe88c21b185707eb4f70a",
+    "sha256": "d46b9c7fd82a5190204af4d97c218969687f7f26be3fe88c21b185707eb4f70a",
+    "releaseNotes": "Release update (02 Dec 2026, 10:19 PM BST) with stability and performance improvements."
   },
   "parents": {
-    "versionCode": 27,
-    "versionName": "0.1.26",
-    "apkUrl": "https://raw.githubusercontent.com/nasim0x1/TechOptions/refs/heads/angan/angan-parents.apk?sha256=2bd86e1dc05776e09d8f55f8d0b1e1446bba041bd51905ae996732b3feba76ed",
-    "sha256": "2bd86e1dc05776e09d8f55f8d0b1e1446bba041bd51905ae996732b3feba76ed",
-    "releaseNotes": "Release update (26 Nov 2026, 09:34 AM BST) with stability and performance improvements."
+    "versionCode": 33,
+    "versionName": "0.1.32",
+    "apkUrl": "https://raw.githubusercontent.com/nasim0x1/TechOptions/refs/heads/angan/angan-parents.apk?sha256=d1cfb887cbb161d643549abfd73c916a6c1b228ed5bc28e5e4e1a79d6414d1f0",
+    "sha256": "d1cfb887cbb161d643549abfd73c916a6c1b228ed5bc28e5e4e1a79d6414d1f0",
+    "releaseNotes": "Release update (02 Dec 2026, 10:19 PM BST) with stability and performance improvements."
   }
 }

@@ -526,11 +526,23 @@ if [[ "$TARGET_APP" == "all" || "$TARGET_APP" == "kids" ]]; then
     ./gradlew assembleRelease -PgatewayUrl="$GATEWAY_URL" --no-daemon
   )
 
-  # Pick the best APK: prefer arm64-v8a (~24MB slim APK for physical phones)
-  KIDS_OUT_DIR="$KIDS_APP_DIR/app/build/outputs/apk/release"
-  KIDS_ARM64_APK="$KIDS_OUT_DIR/app-arm64-v8a-release.apk"
-  KIDS_UNIVERSAL_APK="$KIDS_OUT_DIR/app-universal-release.apk"
-  KIDS_STANDARD_APK="$KIDS_OUT_DIR/app-release.apk"
+  # Pick the best APK: prefer direct/release flavor (arm64-v8a slim APK), then fall back to legacy release/
+  KIDS_DIRECT_OUT_DIR="$KIDS_APP_DIR/app/build/outputs/apk/direct/release"
+  KIDS_LEGACY_OUT_DIR="$KIDS_APP_DIR/app/build/outputs/apk/release"
+
+  if [[ -f "$KIDS_DIRECT_OUT_DIR/app-direct-arm64-v8a-release.apk" \
+     || -f "$KIDS_DIRECT_OUT_DIR/app-direct-release.apk" \
+     || -f "$KIDS_DIRECT_OUT_DIR/app-direct-universal-release.apk" ]]; then
+    KIDS_OUT_DIR="$KIDS_DIRECT_OUT_DIR"
+    KIDS_ARM64_APK="$KIDS_OUT_DIR/app-direct-arm64-v8a-release.apk"
+    KIDS_UNIVERSAL_APK="$KIDS_OUT_DIR/app-direct-universal-release.apk"
+    KIDS_STANDARD_APK="$KIDS_OUT_DIR/app-direct-release.apk"
+  else
+    KIDS_OUT_DIR="$KIDS_LEGACY_OUT_DIR"
+    KIDS_ARM64_APK="$KIDS_OUT_DIR/app-arm64-v8a-release.apk"
+    KIDS_UNIVERSAL_APK="$KIDS_OUT_DIR/app-universal-release.apk"
+    KIDS_STANDARD_APK="$KIDS_OUT_DIR/app-release.apk"
+  fi
 
   if [[ -f "$KIDS_ARM64_APK" ]]; then
     KIDS_BUILT_APK="$KIDS_ARM64_APK"
